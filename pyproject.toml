@@ -1,0 +1,38 @@
+[project]
+name = "my_etl_project"
+requires-python = ">=3.10,<3.15"
+version = "0.1.0"
+dependencies = [
+    "boto3>=1.42.52",
+    "dagster==1.12.14",
+    "dagster-aws>=0.28.14",
+    "dagster-evidence>=0.2.0",
+    "dagster-pyspark>=0.28.14",
+    "dagster-webserver>=1.12.14",
+    "python-dotenv>=1.2.1",
+    "requests>=2.32.5",
+]
+
+[dependency-groups]
+dev = [
+    "dagster-webserver",
+    "dagster-dg-cli",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+force-include = { "pyproject.toml" = "pyproject.toml" }
+
+[tool.dg]
+directory_type = "project"
+
+[tool.dg.project]
+root_module = "my_etl_project"
+registry_modules = [
+    "my_etl_project.components.*",
+]
+
+

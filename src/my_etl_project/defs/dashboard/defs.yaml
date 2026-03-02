@@ -1,0 +1,23 @@
+# type: dagster_evidence.EvidenceProject
+
+# attributes: {}
+
+
+type: dagster_evidence.EvidenceProject
+
+attributes:
+  # Required: relative path from this defs.yaml to your Evidence project root
+  # Adjust the number of ../ depending on your folder structure
+  # Here assuming Evidence files are in src/my_etl_project/dashboard/ (common pattern)
+  project_path: "../../../../dashboard"
+
+  # Optional but very useful: make the dashboard depend on upstream assets
+  # So it only builds after your data is materialized
+  deps:
+    - puf_json_downloader   # ← your asset name from definitions.py
+
+  # Optional: custom name for the generated asset (default is evidence_dashboard)
+  # asset_key: my_custom_dashboard
+
+  # Optional: extra build args if needed
+  # build_args: "--strict"   # example
